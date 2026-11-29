@@ -49,14 +49,14 @@ footer{font-size:7px!important;color:#839187;padding:6px 2px}
 </nav>
 <div class="layout"><main class="main">
 <section class="pane" id="pane-people">
-<div class="card"><div class="card-title"><span>关系总览</span><span class="pill" id="connection">连接中</span></div>
+<div class="card"><div class="card-title"><span>关系总览</span><span class="pill" id="connection" role="status" aria-live="polite">连接中</span></div>
 </div>
 <div class="card"><div class="card-title"><span>新增人物 / 组织</span><span class="hint">身份由关系模块统一维护</span></div>
 <div class="relation-form"><label class="block">名称<input class="input" id="personName" placeholder="姓名或组织名称"></label>
 <label class="block">主体类型<select class="input" id="entityType"><option value="person">个人</option><option value="organization">组织</option></select></label>
 <label class="block wide">别名（逗号分隔）<input class="input" id="aliases" placeholder="常用称呼、简称"></label>
 <div class="wide"><button class="btn" id="addPerson">保存人物</button></div></div></div>
-<div class="card"><div class="card-title"><span>人物档案</span><input class="input" id="search" style="max-width:55%" placeholder="搜索姓名 / 别名"></div><div id="peopleList"><div class="empty">正在读取…</div></div></div>
+<div class="card"><div class="card-title"><span>人物档案</span><input class="input" id="search" style="max-width:55%" placeholder="搜索姓名 / 别名"></div><div id="peopleList" aria-live="polite"><div class="empty">正在读取…</div></div></div>
 </section>
 <section class="pane" id="pane-relations" hidden>
 <div class="card"><div class="card-title"><span>建立关系</span><span class="hint">关系是有方向的主体 → 客体</span></div>
@@ -67,10 +67,10 @@ footer{font-size:7px!important;color:#839187;padding:6px 2px}
 <label class="block">信任度（0–100）<input class="input" id="trust" type="number" min="0" max="100" value="0"></label>
 <label class="block wide">备注<input class="input" id="relationNote" placeholder="关系来源、背景或边界"></label>
 <div class="wide"><button class="btn" id="saveRelation">保存关系</button></div></div></div>
-<div class="card"><div class="card-title"><span>关系网络</span><button class="link" id="refreshRelations">刷新</button></div><div id="relationList"><div class="empty">暂无关系</div></div></div>
+<div class="card"><div class="card-title"><span>关系网络</span><button class="link" id="refreshRelations">刷新</button></div><div id="relationList" aria-live="polite"><div class="empty">暂无关系</div></div></div>
 </section>
-<section class="pane" id="pane-history" hidden><div class="card"><div class="card-title"><span id="historyTitle">互动历史</span></div><div id="interactionList"><div class="empty">从人物列表选择一个人</div></div></div></section>
-<section class="pane" id="pane-events" hidden><div class="card"><div class="card-title"><span>社会事件</span><span class="hint">邀请、聚会、纪念日与共同活动</span></div><div class="relation-form"><label class="block wide">事件名称<input class="input" id="eventTitle" placeholder="例如：周末聚餐"></label><label class="block">开始时间<input class="input" id="eventStart" type="datetime-local"></label><label class="block">地点<input class="input" id="eventLocation" placeholder="地点"></label><label class="block wide">参与者<select class="input" id="eventParticipants" multiple size="4"></select></label><div class="wide"><button class="btn" id="saveEvent">保存事件</button></div></div></div><div class="card"><div class="card-title"><span>事件列表</span><button class="link" id="refreshEvents">刷新</button></div><div id="eventList"><div class="empty">暂无事件</div></div></div></section>
+<section class="pane" id="pane-history" hidden><div class="card"><div class="card-title"><span id="historyTitle">互动历史</span></div><div id="interactionList" aria-live="polite"><div class="empty">从人物列表选择一个人</div></div></div></section>
+<section class="pane" id="pane-events" hidden><div class="card"><div class="card-title"><span>社会事件</span><span class="hint">邀请、聚会、纪念日与共同活动</span></div><div class="relation-form"><label class="block wide">事件名称<input class="input" id="eventTitle" placeholder="例如：周末聚餐"></label><label class="block">开始时间<input class="input" id="eventStart" type="datetime-local"></label><label class="block">地点<input class="input" id="eventLocation" placeholder="地点"></label><label class="block wide">参与者<select class="input" id="eventParticipants" multiple size="4"></select></label><div class="wide"><button class="btn" id="saveEvent">保存事件</button></div></div></div><div class="card"><div class="card-title"><span>事件列表</span><button class="link" id="refreshEvents">刷新</button></div><div id="eventList" aria-live="polite"><div class="empty">暂无事件</div></div></div></section>
 </main><aside class="side">
 <section class="card side-card"><div class="section-head"><span class="mark">关</span><strong>关系网络总览</strong></div><div class="section-body"><div class="metric-row"><div class="metric"><strong id="countPeople">—</strong><span>人物</span></div><div class="metric"><strong id="countRelations">—</strong><span>关系</span></div><div class="metric"><strong id="countInteractions">—</strong><span>互动</span></div></div><div class="side-state"><span class="state-dot"></span><span>统计由关系快照接口实时更新</span></div></div></section>
 <section class="card side-card"><div class="section-head"><span class="mark">档</span><strong>数据边界</strong></div><div class="section-body"><div class="side-title">人物 · 关系 · 互动 · 事件</div><div class="sub">本模块维护身份档案、主体关系和互动记录。终端负责日程、行动协调与整体状态，不在此重复维护。</div><div class="side-rule"></div><div class="side-hint">新增人物后可建立有方向的关系；互动历史从人物档案进入，社会事件单独记录参与者与时间。</div></div></section>
