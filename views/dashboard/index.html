@@ -42,7 +42,7 @@ footer{font-size:7px!important;color:#839187;padding:6px 2px}
 </style>
 </head>
 <body><div class="wrap app">
-<header class="top"><div class="brand"><span class="dot"></span><span>关系网络</span></div><span class="clock" id="clock">关系模块</span><button class="icon-btn" id="theme" title="切换深浅色">◐</button></header>
+<header class="top"><div class="brand"><span class="dot"></span><span>关系网络</span></div><span class="clock" id="clock">关系管理</span></header>
 <nav class="tabs fixed-tabs">
 <button class="tab on" data-tab="people">人物</button><button class="tab" data-tab="relations">关系</button><button class="tab" data-tab="history">互动</button><button class="tab" data-tab="events">社会事件</button>
 </nav>
@@ -74,7 +74,7 @@ footer{font-size:7px!important;color:#839187;padding:6px 2px}
 <section class="card side-card"><div class="section-head"><span class="mark">关</span><strong>关系网络总览</strong></div><div class="section-body"><div class="metric-row"><div class="metric"><strong id="countPeople">—</strong><span>人物</span></div><div class="metric"><strong id="countRelations">—</strong><span>关系</span></div><div class="metric"><strong id="countInteractions">—</strong><span>互动</span></div></div><div class="side-state"><span class="state-dot"></span><span>统计由关系快照接口实时更新</span></div></div></section>
 <section class="card side-card"><div class="section-head"><span class="mark">档</span><strong>数据边界</strong></div><div class="section-body"><div class="side-title">人物 · 关系 · 互动 · 事件</div><div class="sub">本模块维护身份档案、主体关系和互动记录。终端负责日程、行动协调与整体状态，不在此重复维护。</div><div class="side-rule"></div><div class="side-hint">新增人物后可建立有方向的关系；互动历史从人物档案进入，社会事件单独记录参与者与时间。</div></div></section>
 </aside></div>
-<footer>关系模块管理身份与社会关系；Terminal 负责事件、日程和行动协调。</footer>
+<footer>关系模块负责人物档案、主体关系、互动历史与社会事件；终端负责日程和行动协调。</footer>
 </div><script type="module" src="./app.js?v=1.0.0"></script>
 <script>(function(){const e=document.getElementById("clock");function t(){e.textContent=new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})}t();setInterval(t,20000)})();</script>
 <script>(function(){const M={"READY":"就绪","LIVE":"运行中","LINKED":"已连接","OK":"正常","INFO":"信息","ERROR":"错误","CORE":"核心","WORLD":"世界","SCHEDULE":"日程","MEMORY":"记忆","MEDIA":"媒体","RUNTIME":"运行时","CONSOLE":"控制台","API":"接口","DEBUG":"调试","CONFIG":"配置","CHAIN":"调用链","LINK":"连接","FILTER":"筛选","EXPORT":"导出","ACCOUNTING":"统计归类","MODEL ROUTER":"模型路由","USAGE":"用量","ITEMS":"项","INPUT":"输入","OUTPUT":"输出","TODAY":"今日","TOTAL":"合计","STATUS":"状态","SETTINGS":"设置","REFRESH":"刷新","SAVE":"保存","DELETE":"删除","CLOSE":"关闭","SEARCH":"搜索","EMOTION STATE":"情绪状态","HEARTFLOW":"情绪状态机","EVENT":"事件","CAUSE":"原因","ACCUMULATION":"情绪积累","DECAY":"衰减","PERSISTENCE":"持续","PRIMARY":"主情绪","SECONDARY":"次情绪","INTENSITY":"强度","TARGET":"目标","DESIRE":"欲求","RELATIONSHIP MODIFIER":"关系修正","PHYSIOLOGY SNAPSHOT":"生理状态","EXPRESSION":"表达状态","TONE":"语气","WARMTH":"亲和度","DIRECTNESS":"直接度","SARCASM":"讽刺度","BEHAVIOR":"行为倾向","PROVIDER":"供应商"};
