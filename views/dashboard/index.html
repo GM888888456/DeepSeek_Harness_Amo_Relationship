@@ -14,15 +14,42 @@
 @media(max-width:460px){.relation-form{grid-template-columns:1fr}.relation-form .wide{grid-column:auto}.relation-row{align-items:flex-start}}
 </style>
 <style id="amo-v2-extra">.amo-state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}.amo-state .cell{border:1px solid var(--line);padding:6px 7px;background:#070b09;min-width:0}.amo-state .k{font-size:7px;color:var(--muted)}.amo-state .v{font-size:9px;color:var(--text);margin-top:2px;overflow-wrap:anywhere}.amo-state .wide{grid-column:1/-1}.amo-expression{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.amo-expression span{border:1px solid var(--line);padding:2px 5px;font-size:7px;color:var(--muted)}@media(max-width:520px){.amo-state{grid-template-columns:1fr 1fr}}</style><!-- Amo Terminal v2 中文界面层 -->
+
+<style id="amo-v2-structure">
+:root,html[data-theme="dark"],html[data-theme="light"]{color-scheme:dark;--bg1:#0b0f0d;--bg2:#0b0f0d;--card:#101613;--line:#29382e;--text:#dce7df;--muted:#839187;--pink:#58d68b;--pink2:#2fb96a;--ok:#58d68b;--hover:#19231c;--track:#080d0a}
+html,body{background:#0b0f0d!important;color:#dce7df!important}
+body{padding:max(7px,env(safe-area-inset-top)) 7px calc(10px + env(safe-area-inset-bottom))!important;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"PingFang SC",monospace!important;font-size:9px!important;line-height:1.45}
+.wrap,.app{width:100%;max-width:1080px;margin:0 auto;display:block;min-width:0}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:32px;padding:5px 7px!important;margin:0;border:1px solid #29382e;border-radius:5px;background:#101613}
+.brand{font-size:11px!important;color:#dce7df}.dot{width:6px;height:6px;background:#58d68b;box-shadow:0 0 8px #58d68866}.clock{font-size:8px!important;color:#839187}
+.tabs.fixed-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;overflow:hidden;border:1px solid #29382e;border-radius:5px;background:#101613;margin:5px 0 7px!important;padding:0!important}
+.tabs .tab{min-width:0;min-height:24px;padding:4px 2px!important;border:0!important;border-right:1px solid #29382e!important;border-radius:0!important;background:transparent!important;color:#839187!important;font-size:8px!important;white-space:nowrap}
+.tabs .tab:last-child{border-right:0!important}.tabs .tab.on{background:#163722!important;color:#58d68b!important}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:7px;align-items:start}.main,.side{min-width:0}
+.card{background:#101613!important;border:1px solid #29382e!important;border-radius:5px!important;padding:8px!important;box-shadow:none!important;margin-bottom:6px!important}
+.card-title{font-size:9px!important;color:#dce7df}.hint,.relation-meta,.metric span{font-size:7.5px!important;color:#839187}
+.metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.metric{border-right:1px solid #29382e;padding:4px 5px;min-width:0}.metric strong{display:block;font-size:14px!important;color:#58d68b;font-variant-numeric:tabular-nums}.metric span{font-size:7px!important}
+.relation-form{gap:6px!important;margin-top:7px}.relation-row{padding:7px 2px!important;gap:6px}.relation-name{font-size:9px!important}
+button,.btn,.link{font-size:8px!important;border-radius:4px!important;padding:5px 7px!important}
+input,select,textarea,.input{font-size:9px!important;padding:5px 7px!important;background:#0b0f0d!important;color:#dce7df!important;border:1px solid #29382e!important;border-radius:4px!important}
+label.block{font-size:8px!important;color:#839187}
+.side .card{margin-bottom:6px!important}.section-head{display:flex;align-items:center;gap:6px;padding:5px 6px;border-bottom:1px solid #29382e;background:#141c17}.section-head .mark{width:16px;height:16px;display:grid;place-items:center;border-radius:2px;background:#163722;color:#58d68b;font-size:8px}.section-head strong{font-size:9px;color:#dce7df}.section-body{padding:7px}.side-title{font-size:12px;font-weight:700;color:#dce7df;margin-bottom:4px}.side-rule{height:1px;background:#29382e;margin:7px 0}.side-state{display:flex;align-items:center;gap:5px;font-size:7px;color:#839187;margin-top:7px}.state-dot{width:5px;height:5px;border-radius:50%;background:#58d68b;flex:none}.side-hint{margin-top:7px;padding:6px;background:#0b100c;border-left:2px solid #2fb96a;font-size:7px;color:#839187;line-height:1.5}
+footer{font-size:7px!important;color:#839187;padding:6px 2px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:6px}.side .card{margin:0!important}.tabs .tab{font-size:7px!important}}
+@media(max-width:420px){.side{grid-template-columns:1fr}.relation-form{grid-template-columns:1fr}.relation-form .wide{grid-column:auto}}
+@media(orientation:landscape) and (max-height:620px){.layout{grid-template-columns:minmax(0,1.4fr) minmax(190px,.7fr)}.side{display:block}}
+</style>
 </head>
-<body><div class="wrap">
-<header><div class="brand"><span class="dot"></span><span>关系网络</span></div><span class="clock" id="clock">Amo · Relationship</span><button class="icon-btn" id="theme" title="切换深浅色">◐</button></header>
-<nav class="tabs">
+<body><div class="wrap app">
+<header class="top"><div class="brand"><span class="dot"></span><span>关系网络</span></div><span class="clock" id="clock">Amo · Relationship</span><button class="icon-btn" id="theme" title="切换深浅色">◐</button></header>
+<nav class="tabs fixed-tabs">
 <button class="tab on" data-tab="people">人物</button><button class="tab" data-tab="relations">关系</button><button class="tab" data-tab="history">互动</button><button class="tab" data-tab="events">社会事件</button>
 </nav>
+<div class="layout"><main class="main">
 <section class="pane" id="pane-people">
 <div class="card"><div class="card-title"><span>关系总览</span><span class="pill" id="connection">连接中</span></div>
-<div class="metric-row"><div class="metric"><strong id="countPeople">—</strong><span>人物</span></div><div class="metric"><strong id="countRelations">—</strong><span>关系</span></div><div class="metric"><strong id="countInteractions">—</strong><span>互动</span></div></div></div>
+</div>
 <div class="card"><div class="card-title"><span>新增人物 / 组织</span><span class="hint">身份由关系模块统一维护</span></div>
 <div class="relation-form"><label class="block">名称<input class="input" id="personName" placeholder="姓名或组织名称"></label>
 <label class="block">主体类型<select class="input" id="entityType"><option value="person">个人</option><option value="organization">组织</option></select></label>
@@ -43,6 +70,10 @@
 </section>
 <section class="pane" id="pane-history" hidden><div class="card"><div class="card-title"><span id="historyTitle">互动历史</span></div><div id="interactionList"><div class="empty">从人物列表选择一个人</div></div></div></section>
 <section class="pane" id="pane-events" hidden><div class="card"><div class="card-title"><span>社会事件</span><span class="hint">邀请、聚会、纪念日与共同活动</span></div><div class="relation-form"><label class="block wide">事件名称<input class="input" id="eventTitle" placeholder="例如：周末聚餐"></label><label class="block">开始时间<input class="input" id="eventStart" type="datetime-local"></label><label class="block">地点<input class="input" id="eventLocation" placeholder="地点"></label><label class="block wide">参与者<select class="input" id="eventParticipants" multiple size="4"></select></label><div class="wide"><button class="btn" id="saveEvent">保存事件</button></div></div></div><div class="card"><div class="card-title"><span>事件列表</span><button class="link" id="refreshEvents">刷新</button></div><div id="eventList"><div class="empty">暂无事件</div></div></div></section>
+</main><aside class="side">
+<section class="card side-card"><div class="section-head"><span class="mark">关</span><strong>关系网络总览</strong></div><div class="section-body"><div class="metric-row"><div class="metric"><strong id="countPeople">—</strong><span>人物</span></div><div class="metric"><strong id="countRelations">—</strong><span>关系</span></div><div class="metric"><strong id="countInteractions">—</strong><span>互动</span></div></div><div class="side-state"><span class="state-dot"></span><span>统计由关系快照接口实时更新</span></div></div></section>
+<section class="card side-card"><div class="section-head"><span class="mark">档</span><strong>数据边界</strong></div><div class="section-body"><div class="side-title">人物 · 关系 · 互动 · 事件</div><div class="sub">本模块维护身份档案、主体关系和互动记录。终端负责日程、行动协调与整体状态，不在此重复维护。</div><div class="side-rule"></div><div class="side-hint">新增人物后可建立有方向的关系；互动历史从人物档案进入，社会事件单独记录参与者与时间。</div></div></section>
+</aside></div>
 <footer>Relationship 管理身份与社会关系；Terminal 负责事件、日程和行动协调。</footer>
 </div><script type="module" src="./app.js?v=1.0.0"></script>
 <script>(function(){const e=document.getElementById("clock");function t(){e.textContent=new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})}t();setInterval(t,20000)})();</script>
