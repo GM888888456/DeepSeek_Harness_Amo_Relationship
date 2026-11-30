@@ -442,7 +442,7 @@
 
 /* ===== 兼容层：四个功能插件沿用 Terminal 的样式表，这里只补 Terminal 没有的结构类 ===== */
 .wrap, .wrap.app { max-width: 1080px; gap: 12px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 .main, .side { min-width: 0; }
 #stage { min-width: 0; }
 @media (max-width: 760px) {
@@ -543,10 +543,8 @@
 </section>
 <section class="pane" id="pane-history" hidden><div class="card"><div class="card-title"><span id="historyTitle">互动历史</span></div><div id="interactionList" aria-live="polite"><div class="empty">从人物列表选择一个人</div></div></div></section>
 <section class="pane" id="pane-events" hidden><div class="card"><div class="card-title"><span>社会事件</span><span class="hint">邀请、聚会、纪念日与共同活动</span></div><div class="relation-form"><label class="block wide">事件名称<input class="input" id="eventTitle" placeholder="例如：周末聚餐"></label><label class="block">开始时间<input class="input" id="eventStart" type="datetime-local"></label><label class="block">地点<input class="input" id="eventLocation" placeholder="地点"></label><label class="block wide">参与者<select class="input" id="eventParticipants" multiple size="4"></select></label><div class="wide"><button class="btn" id="saveEvent">保存事件</button></div></div></div><div class="card"><div class="card-title"><span>事件列表</span><button class="link" id="refreshEvents">刷新</button></div><div id="eventList" aria-live="polite"><div class="empty">暂无事件</div></div></div></section>
-</main><aside class="side">
-<section class="card side-card"><div class="section-head"><span class="mark">关</span><strong>关系网络总览</strong></div><div class="section-body"><div class="metric-row"><div class="metric"><strong id="countPeople">—</strong><span>人物</span></div><div class="metric"><strong id="countRelations">—</strong><span>关系</span></div><div class="metric"><strong id="countInteractions">—</strong><span>互动</span></div></div><div class="side-state"><span class="state-dot"></span><span>统计由关系快照接口实时更新</span></div></div></section>
-<section class="card side-card"><div class="section-head"><span class="mark">档</span><strong>数据边界</strong></div><div class="section-body"><div class="side-title">人物 · 关系 · 互动 · 事件</div><div class="sub">本模块维护身份档案、主体关系和互动记录。终端负责日程、行动协调与整体状态，不在此重复维护。</div><div class="side-rule"></div><div class="side-hint">新增人物后可建立有方向的关系；互动历史从人物档案进入，社会事件单独记录参与者与时间。</div></div></section>
-</aside></div>
+</main>
+</div>
 <footer>关系模块负责人物档案、主体关系、互动历史与社会事件；终端负责日程和行动协调。</footer>
 </div><script type="module" src="./app.js?v=1.0.0"></script>
 <script>(function(){const e=document.getElementById("clock");function t(){e.textContent=new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})}t();setInterval(t,20000)})();</script>
@@ -563,57 +561,19 @@ function walk(root){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>walk(document.body),{once:true});else walk(document.body);
 new MutationObserver(records=>records.forEach(r=>{if(r.type==="characterData")walk(r.target);else r.addedNodes.forEach(walk)})).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
-})();</script><script id="amo-warm-ui">
-
-/* Amo Warm UI behaviors: adaptive layout, clock, collapsible/hideable cards */
+})();</script><script id="amo-clock">
 (function(){
- "use strict";
- var plugin=(document.title||"Amo").replace(/^我想永远陪着你[·-]?/,"").replace(/^DeepSeek Harness Amo /i,"").trim()||"状态插件";
- var top=document.querySelector(".top"),clock=document.querySelector("#clock,.clock");
- if(top){
-   var tag=top.querySelector(".amo-plugin-tag");
-   if(!tag){tag=document.createElement("span");tag.className="amo-plugin-tag";tag.textContent=plugin;tag.title="当前插件";if(clock&&clock.parentNode)clock.parentNode.appendChild(tag);else top.appendChild(tag)}
-   var restore=document.createElement("button");restore.type="button";restore.className="amo-restore";restore.textContent="恢复隐藏";
-   restore.addEventListener("click",function(){document.querySelectorAll(".amo-card-hidden").forEach(function(el){el.classList.remove("amo-card-hidden")});});
-   var cluster=tag.parentElement||top;cluster.appendChild(restore);
- }
- function tick(){
-   if(!clock)return;
-   var d=new Date(),w=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
-   var p=function(n){return String(n).padStart(2,"0")};
-   clock.textContent=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+w[d.getDay()]+" "+p(d.getHours())+":"+p(d.getMinutes());
- }
- tick();setInterval(tick,30000);
- function enhance(){
-   document.querySelectorAll(".card").forEach(function(card){
-     if(card.dataset.amoEnhanced==="1")return;
-     var head=card.querySelector(":scope > .section-head,:scope > .card-title,:scope > .row.between,:scope > .label");
-     if(!head)return;
-     card.dataset.amoEnhanced="1";
-     var actions=document.createElement("span");actions.className="amo-card-actions";
-     var hide=document.createElement("button");hide.type="button";hide.className="amo-card-action";hide.textContent="隐藏";hide.setAttribute("aria-label","隐藏此模块");
-     hide.addEventListener("click",function(e){e.stopPropagation();card.classList.add("amo-card-hidden")});
-     var collapse=document.createElement("button");collapse.type="button";collapse.className="amo-card-action";collapse.textContent="收起";collapse.setAttribute("aria-expanded","true");
-     collapse.addEventListener("click",function(e){
-       e.stopPropagation();var nodes=Array.prototype.slice.call(card.children).filter(function(n){return n!==head&&n!==actions});
-       var isCollapsed=card.classList.toggle("amo-card-collapsed");
-       nodes.forEach(function(n){if(n.classList.contains("section-head")||n.classList.contains("card-title"))return;n.hidden=isCollapsed});
-       collapse.textContent=isCollapsed?"展开":"收起";collapse.setAttribute("aria-expanded",String(!isCollapsed));
-     });
-     actions.appendChild(collapse);actions.appendChild(hide);head.appendChild(actions);
-   });
- }
- function adapt(){
-   var wide=window.matchMedia("(orientation: landscape) and (min-aspect-ratio: 4/3)").matches;
-   document.documentElement.classList.toggle("amo-landscape",wide);
-   document.documentElement.classList.toggle("amo-portrait",!wide);
-   document.documentElement.dataset.amoLayout=wide?"landscape":"portrait";
- }
- enhance();adapt();
- if(window.ResizeObserver){new ResizeObserver(function(){adapt();enhance()}).observe(document.documentElement)}
- window.addEventListener("resize",adapt,{passive:true});window.addEventListener("orientationchange",adapt,{passive:true});
- new MutationObserver(function(){enhance()}).observe(document.body,{subtree:true,childList:true});
+  var clock = document.getElementById("clock");
+  if (!clock) return;
+  function p(n){ return String(n).padStart(2, "0"); }
+  function tick(){
+    var d = new Date();
+    var w = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+    clock.textContent = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + w[d.getDay()] + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  tick();
+  setInterval(tick, 20000);
 })();
-
 </script>
 </body></html>
