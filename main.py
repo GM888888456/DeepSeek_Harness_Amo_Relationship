@@ -174,6 +174,22 @@ class AmoRelationshipPlugin(Star):
         except Exception as exc:
             return {"code": 1, "msg": str(exc)}
 
+    def _web_guard(self, handler):
+        """写接口前置检查：拒绝跨站来源（不是鉴权，AstrBot 有登录态，这里挡 CSRF）。"""
+        async def wrapper(*args, **kwargs):
+            site = ""
+            try:
+                headers = getattr(web_request, "headers", None) if web_request is not None else None
+                if headers is not None:
+                    site = str(headers.get("sec-fetch-site") or "").strip().lower()
+            except Exception:
+                site = ""
+            if site == "cross-site":
+                logger.warning("[relationship] 拒绝跨站写操作")
+                return {"code": 403, "message": "拒绝跨站请求"}
+            return await handler(*args, **kwargs)
+        return wrapper
+
     def _register_web_apis(self):
         routes = [
             ("/relationship/snapshot", self.api_relationship_snapshot, ["GET"]),
@@ -188,6 +204,8 @@ class AmoRelationshipPlugin(Star):
             ("/relationship/import-legacy", self.api_relationship_import_legacy, ["POST"]),
         ]
         for path, handler, methods in routes:
+            if methods == ["POST"]:
+                handler = self._web_guard(handler)
             try:
                 self.context.register_web_api("/" + PLUGIN_NAME + path, handler, methods, path)
             except TypeError:
