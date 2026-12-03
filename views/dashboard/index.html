@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b09"><title>我想永远陪着你-关系</title>
+<meta name="theme-color" content="#070b09"><title>智慧幻方：关系</title>
 <style>
 .relation-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin-top:10px}
 .relation-form .wide{grid-column:1/-1}.relation-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
@@ -17,9 +17,9 @@
 
     :root {
       color-scheme: light;
-      --bg1: #f4f4f6;
-      --bg2: #f4f4f6;
-      --card: #f4f4f6;
+      --bg1: #f2f2f7;
+      --bg2: #f2f2f7;
+      --card: #f2f2f7;
       --line: #e7e2f0;
       --text: #2c2738;
       --muted: #857d94;
@@ -423,7 +423,7 @@
     .world-overlay {
       position: fixed; inset: 0; z-index: 9999; padding: 0;
       display: flex; align-items: stretch; justify-content: center;
-      background: var(--bg, #f4f4f6);
+      background: var(--bg, #f2f2f7);
       overflow: hidden; touch-action: pan-y;
     }
     .world-overlay[hidden] { display: none; }
@@ -510,14 +510,14 @@
 <body><div class="wrap app">
 <header>
     <div style="display:flex;align-items:center">
-      <div class="brand" role="button" tabindex="0"><span class="dot"></span><span class="brand-name">关系网络</span></div>
+      <div class="brand" role="button" tabindex="0"><span class="dot"></span><span class="brand-name">智慧幻方生态联络</span></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <div class="clock" id="clock">--</div>
     </div>
   </header>
 <nav class="tabs fixed-tabs">
-<button class="tab on" data-tab="people">人物</button><button class="tab" data-tab="relations">关系</button><button class="tab" data-tab="history">互动</button><button class="tab" data-tab="events">社会事件</button>
+<button class="tab on" data-tab="people">人物</button><button class="tab" data-tab="relations">生态联络</button><button class="tab" data-tab="history">互动</button><button class="tab" data-tab="events">社会事件</button>
 </nav>
 <div class="layout"><main class="main">
 <section class="pane" id="pane-people">
@@ -531,13 +531,13 @@
 <section class="pane" id="pane-relations" hidden>
 <div class="card"><div class="card-title"><span>建立关系</span><span class="hint">关系是有方向的主体 → 客体</span></div>
 <div class="relation-form"><label class="block">主体<select class="input" id="subject"></select></label>
-<label class="block">关系类型<select class="input" id="relationType"><option value="family">家人</option><option value="friend">朋友</option><option value="colleague">同事</option><option value="customer">客户</option><option value="supplier">供应商</option><option value="doctor">医生</option><option value="bank_manager">银行经理</option><option value="partner">合作伙伴</option><option value="acquaintance">熟人</option><option value="lover">恋人</option></select></label>
+<label class="block">联络类型<select class="input" id="relationType"><option value="family">家人</option><option value="friend">朋友</option><option value="colleague">同事</option><option value="customer">客户</option><option value="supplier">供应商</option><option value="doctor">医生</option><option value="bank_manager">银行经理</option><option value="partner">合作伙伴</option><option value="acquaintance">熟人</option><option value="lover">恋人</option></select></label>
 <label class="block wide">客体<select class="input" id="object"></select></label>
 <label class="block">熟悉度（0–100）<input class="input" id="familiarity" type="number" min="0" max="100" value="0"></label>
 <label class="block">信任度（0–100）<input class="input" id="trust" type="number" min="0" max="100" value="0"></label>
 <label class="block wide">备注<input class="input" id="relationNote" placeholder="关系来源、背景或边界"></label>
 <div class="wide"><button class="btn" id="saveRelation">保存关系</button></div></div></div>
-<div class="card"><div class="card-title"><span>关系网络</span><button class="link" id="refreshRelations">刷新</button></div><div id="relationList" aria-live="polite"><div class="empty">暂无关系</div></div></div>
+<div class="card"><div class="card-title"><span>智慧幻方生态联络</span><button class="link" id="refreshRelations">刷新</button></div><div id="relationList" aria-live="polite"><div class="empty">暂无关系</div></div></div>
 </section>
 <section class="pane" id="pane-history" hidden><div class="card"><div class="card-title"><span id="historyTitle">互动历史</span></div><div id="interactionList" aria-live="polite"><div class="empty">从人物列表选择一个人</div></div></div></section>
 <section class="pane" id="pane-events" hidden><div class="card"><div class="card-title"><span>社会事件</span><span class="hint">邀请、聚会、纪念日与共同活动</span></div><div class="relation-form"><label class="block wide">事件名称<input class="input" id="eventTitle" placeholder="例如：周末聚餐"></label><label class="block">开始时间<input class="input" id="eventStart" type="datetime-local"></label><label class="block">地点<input class="input" id="eventLocation" placeholder="地点"></label><label class="block wide">参与者<select class="input" id="eventParticipants" multiple size="4"></select></label><div class="wide"><button class="btn" id="saveEvent">保存事件</button></div></div></div><div class="card"><div class="card-title"><span>事件列表</span><button class="link" id="refreshEvents">刷新</button></div><div id="eventList" aria-live="polite"><div class="empty">暂无事件</div></div></div></section>

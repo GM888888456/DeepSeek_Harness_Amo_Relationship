@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""我想永远陪着你-关系（Relationship）插件。"""
+"""智慧幻方：关系（Relationship）插件。"""
 
 try:
     from .main import AmoRelationshipPlugin, PLUGIN_NAME, PLUGIN_VERSION
