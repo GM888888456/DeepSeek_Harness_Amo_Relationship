@@ -123,12 +123,17 @@ class AmoRelationshipPlugin(Star):
             return {"code": 1, "msg": str(exc)}
 
     async def api_relationship_interactions(self):
+        """带 person_id 就只看这个人；不带就是最近的全部互动（面板默认视图）。"""
         body = await self._read_body()
-        person_id = str(body.get("person_id") or "")
-        if not person_id:
-            return {"code": 1, "msg": "缺少 person_id"}
+        person_id = str(body.get("person_id") or "").strip()
         return {"code": 0, "data": {"items": self.relationship_store.list_interactions(
-            person_id, body.get("limit", 50)
+            person_id or None, body.get("limit", 50)
+        )}}
+
+    async def api_relationship_circle(self):
+        body = await self._read_body()
+        return {"code": 0, "data": {"items": self.relationship_store.social_circle(
+            body.get("limit", 60)
         )}}
 
     async def api_relationship_interaction_record(self):
@@ -198,6 +203,7 @@ class AmoRelationshipPlugin(Star):
             ("/relationship/edges", self.api_relationship_edges, ["GET", "POST"]),
             ("/relationship/edge/save", self.api_relationship_edge_save, ["POST"]),
             ("/relationship/interactions", self.api_relationship_interactions, ["GET", "POST"]),
+            ("/relationship/circle", self.api_relationship_circle, ["GET", "POST"]),
             ("/relationship/interaction/record", self.api_relationship_interaction_record, ["POST"]),
             ("/relationship/events", self.api_relationship_events, ["GET"]),
             ("/relationship/event/save", self.api_relationship_event_save, ["POST"]),

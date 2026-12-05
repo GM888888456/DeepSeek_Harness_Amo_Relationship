@@ -212,13 +212,56 @@ class RelationshipStore:
             row = conn.execute("SELECT * FROM interactions WHERE interaction_id=?", (iid,)).fetchone()
         return self._decode(row)
 
-    def list_interactions(self, person_id, limit=50):
+    def list_interactions(self, person_id=None, limit=50):
+        """按人物查互动；person_id 为空就给最近的全部互动，并带上人物名字。"""
+        limit = max(1, min(int(limit or 50), 500))
+        pid = str(person_id or "").strip()
         with self._lock:
+            if pid:
+                rows = self._conn.execute(
+                    "SELECT * FROM interactions WHERE person_id=? ORDER BY occurred_at DESC LIMIT ?",
+                    (pid, limit)
+                ).fetchall()
+                return [self._decode(row) for row in rows]
             rows = self._conn.execute(
-                "SELECT * FROM interactions WHERE person_id=? ORDER BY occurred_at DESC LIMIT ?",
-                (str(person_id), max(1, min(int(limit), 500)))
+                "SELECT i.*, p.display_name AS person_name FROM interactions i "
+                "LEFT JOIN people p ON p.person_id = i.person_id "
+                "ORDER BY i.occurred_at DESC LIMIT ?", (limit,)
             ).fetchall()
         return [self._decode(row) for row in rows]
+
+    def social_circle(self, limit=60):
+        """她身边的人：按聊过的条数排，带第一次/最近一次说话时间和能对上的关系。"""
+        limit = max(1, min(int(limit or 60), 300))
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT i.person_id, COUNT(*) AS interactions, MIN(i.occurred_at) AS first_at, "
+                "MAX(i.occurred_at) AS last_at, p.display_name AS display_name "
+                "FROM interactions i LEFT JOIN people p ON p.person_id = i.person_id "
+                "GROUP BY i.person_id ORDER BY interactions DESC LIMIT ?", (limit,)
+            ).fetchall()
+            edges = self._conn.execute(
+                "SELECT subject_id, object_id, relation_type, familiarity, trust, note "
+                "FROM relationships WHERE status='active'"
+            ).fetchall()
+        links = {}
+        for e in edges:
+            a, b = str(e["subject_id"] or ""), str(e["object_id"] or "")
+            if ":" in a or ":" in b:
+                continue                     # 群号/会话串不是人，别往人身上挂
+            links.setdefault(b, []).append({"relation_type": e["relation_type"],
+                                            "familiarity": e["familiarity"], "trust": e["trust"],
+                                            "note": e["note"]})
+            links.setdefault(a, []).append({"relation_type": e["relation_type"],
+                                            "familiarity": e["familiarity"], "trust": e["trust"],
+                                            "note": e["note"]})
+        out = []
+        for row in rows:
+            item = self._decode(row)
+            item["person_id"] = str(item.get("person_id") or "")
+            item["links"] = links.get(item["person_id"], [])[:3]
+            out.append(item)
+        return out
 
     def record_social_event(self, title, event_type="social", starts_at=None,
                             ends_at=None, location="", participant_ids=None,
